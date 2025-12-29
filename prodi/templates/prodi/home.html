@@ -1,0 +1,52 @@
+{% extends 'prodi/base.html' %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>MEMBANGUN MASA DEPAN<br>DENGAN KECERDASAN BUATAN</h2>
+        <p>
+            Program Studi Kecerdasan Buatan Universitas Muhammadiyah Surakarta
+            berfokus pada pengembangan Artificial Intelligence untuk pendidikan,
+            riset, dan industri masa depan.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="content-wrapper narrow">
+        <h2>Tentang Program Studi</h2>
+        <p class="lead-text">
+            Program Studi Kecerdasan Buatan dirancang untuk menghasilkan lulusan
+            yang unggul secara akademik dan profesional di bidang AI.
+        </p>
+        <p>
+            Pembelajaran menekankan keseimbangan teori, praktik, dan riset
+            berbasis kebutuhan industri serta pengembangan inovasi teknologi.
+        </p>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="content-wrapper">
+        <h2 class="center">Berita & Informasi Terkini</h2>
+
+        <div class="news-grid">
+            {% for b in berita %}
+            <article class="news-card">
+                {% if b.gambar %}
+                <img src="{{ b.gambar.url }}" alt="{{ b.judul }}">
+                {% endif %}
+                <div class="news-content">
+                    <h3>{{ b.judul }}</h3>
+                    <p>{{ b.ringkasan|truncatewords:22 }}</p>
+                    <a href="/berita/">Baca selengkapnya →</a>
+                </div>
+            </article>
+            {% empty %}
+            <p class="center">Belum tersedia berita.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

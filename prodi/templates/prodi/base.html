@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kecerdasan Buatan · UMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-wrapper">
+
+        <div class="brand">
+            <img src="{% static 'img/Logo_UMS_Surakarta.png' %}" alt="Logo UMS" class="logo-ums">
+            <div class="brand-text">
+                <h1>Kecerdasan Buatan</h1>
+                <span>Program Studi · Fakultas Teknik · Universitas Muhammadiyah Surakarta</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="/" class="{% if request.path == '/' %}active{% endif %}">Beranda</a>
+            <a href="/profile/" class="{% if 'profile' in request.path %}active{% endif %}">Profil</a>
+            <a href="/berita/" class="{% if 'berita' in request.path %}active{% endif %}">Berita</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+
+    <div class="map-grid">
+        <div class="map-card">
+            <iframe
+                src="https://www.google.com/maps?q=Universitas%20Muhammadiyah%20Surakarta&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <p>
+        © 2025 Program Studi Kecerdasan Buatan<br>
+        Fakultas Teknik · Universitas Muhammadiyah Surakarta

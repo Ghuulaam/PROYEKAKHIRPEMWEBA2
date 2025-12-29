@@ -1,0 +1,26 @@
+{% extends 'prodi/base.html' %}
+{% block content %}
+
+<section class="section">
+    <div class="content-wrapper">
+        <h2>Berita & Kegiatan</h2>
+
+        <div class="news-grid">
+            {% for b in berita %}
+            <article class="news-card">
+                {% if b.gambar %}
+                <img src="{{ b.gambar.url }}" alt="{{ b.judul }}">
+                {% endif %}
+                <div class="news-content">
+                    <h3>{{ b.judul }}</h3>
+                    <p>{{ b.ringkasan }}</p>
+                </div>
+            </article>
+            {% empty %}
+            <p>Belum ada berita yang dipublikasikan.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
